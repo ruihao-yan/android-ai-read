@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Aligned with shared.css palette -->
+    <color name="bg">#EEF1F4</color>
+    <color name="paper">#FFFDF8</color>
+    <color name="ink">#24211D</color>
+    <color name="muted">#6F6A61</color>
+    <color name="line">#DED8CC</color>
+    <color name="panel">#F8F6F1</color>
+    <color name="accent">#2563EB</color>
+    <color name="accent_soft">#E8EFFF</color>
+
+    <!-- Cards on home -->
+    <color name="card_primary">#171513</color>
+    <color name="card_primary_text">#FFFFFF</color>
+    <color name="card_primary_text_muted">#B8B5B0</color>
+    <color name="card_secondary">#F5F0E7</color>
+    <color name="card_secondary_icon">#E7E0D4</color>
+
+    <!-- Book cover hint colors -->
+    <color name="cover_md">#254B39</color>
+    <color name="cover_pdf">#233047</color>
+    <color name="cover_txt">#6B4D22</color>
+
+    <color name="ripple_light">#1A000000</color>
+    <color name="divider">#DED8CC</color>
+    <color name="surface_alt">#F2EDE4</color>
+    <color name="error">#DC2626</color>
+</resources>

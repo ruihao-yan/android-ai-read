@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    android:orientation="vertical">
+
+    <!-- Quote card (visible only if message has a quote) -->
+    <LinearLayout
+        android:id="@+id/user_quote_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_quote_box"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/user_quote_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="4"
+            android:textColor="#33415C"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Question bubble -->
+    <TextView
+        android:id="@+id/user_question"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:background="@drawable/bg_user_bubble"
+        android:maxWidth="280dp"
+        android:padding="10dp"
+        android:textColor="@color/ink"
+        android:textSize="14sp" />
+</LinearLayout>

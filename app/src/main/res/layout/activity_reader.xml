@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/paper"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/topbar"
+        layout="@layout/view_topbar" />
+
+    <FrameLayout
+        android:id="@+id/reader_overlay_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Reading content + selection popover stack -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/reader_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingHorizontal="28dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="12dp" />
+
+        <ProgressBar
+            android:id="@+id/reader_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/selection_start_handle"
+            android:layout_width="22dp"
+            android:layout_height="54dp"
+            android:layout_gravity="top|start"
+            android:clickable="true"
+            android:contentDescription="@null"
+            android:elevation="8dp"
+            android:src="@drawable/ic_selection_handle_start"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/selection_end_handle"
+            android:layout_width="22dp"
+            android:layout_height="54dp"
+            android:layout_gravity="top|start"
+            android:clickable="true"
+            android:contentDescription="@null"
+            android:elevation="8dp"
+            android:src="@drawable/ic_selection_handle_end"
+            android:visibility="gone" />
+
+        <!-- Selection popover: absolute positioning via translationX/Y from code -->
+        <LinearLayout
+            android:id="@+id/selection_popover"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:background="@null"
+            android:elevation="6dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/selection_popover_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_selection_popover"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="6dp">
+
+                <TextView
+                    android:id="@+id/selection_copy_btn"
+                    android:layout_width="68dp"
+                    android:layout_height="36dp"
+                    android:gravity="center"
+                    android:text="@string/reader_copy_btn"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/selection_chat_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_selection_chat_btn"
+                    android:drawableStart="@drawable/ic_selection_chat"
+                    android:drawablePadding="8dp"
+                    android:gravity="center"
+                    android:minWidth="112dp"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="20dp"
+                    android:text="@string/reader_chat_btn"
+                    android:textColor="#171513"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Answer sheet: collapsible chat history area -->
+    <include layout="@layout/view_answer_sheet" />
+
+    <!-- Composer: input + quote + model chips + send -->
+    <include layout="@layout/view_composer" />
+</LinearLayout>
